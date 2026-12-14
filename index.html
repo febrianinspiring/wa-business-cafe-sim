@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi WhatsApp Business — Kopi Teduh Cafe</title>
+  <meta name="description" content="Simulasi interaktif WhatsApp Business untuk bisnis kafe (Kopi Teduh Cafe): Katalog produk, keranjang pesanan, auto-reply, quick replies, label CRM, dan mode admin/pelanggan." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Simulation Control Bar -->
+  <header class="sim-topbar">
+    <div class="sim-brand">
+      <span class="sim-badge">WA Business Sim</span>
+      <span class="sim-title">Kopi Teduh Cafe</span>
+      <span class="halal-pill">100% Halal</span>
+    </div>
+
+    <div class="mode-switcher" role="tablist" aria-label="Pilih Mode Simulasi">
+      <button id="btnModeCustomer" class="mode-btn active" role="tab" aria-selected="true" data-mode="customer">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Mode Pelanggan
+      </button>
+      <button id="btnModeAdmin" class="mode-btn" role="tab" aria-selected="false" data-mode="admin">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Mode Admin Bisnis
+      </button>
+    </div>
+
+    <div class="sim-actions">
+      <button id="btnOpenCatalogTop" class="topbar-action-btn" title="Buka Katalog Kafe">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>Katalog</span>
+        <span id="topCartCount" class="cart-count-badge hidden">0</span>
+      </button>
+      <button id="btnOpenBizTools" class="topbar-action-btn" title="Alat Bisnis WhatsApp">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Alat Bisnis</span>
+      </button>
+      <button id="btnResetSim" class="topbar-action-btn ghost" title="Reset Simulasi">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        <span>Reset</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main WhatsApp Business App Shell -->
+  <main class="wa-shell" id="waShell">
+    <!-- Left Sidebar -->
+    <aside class="wa-sidebar" id="waSidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-profile" id="sidebarProfileBtn">
+          <div class="avatar cafe-avatar" id="sidebarAvatar">
+            <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+              <rect width="40" height="40" rx="20" fill="#008069"/>
+              <path d="M11 16h14v9a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-9z" fill="#fff"/>
+              <path d="M25 18h3a3 3 0 0 1 0 6h-3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M15 11c0-1.5 1.5-2 1.5-3.5M19.5 11c0-1.5 1.5-2 1.5-3.5" fill="none" stroke="#a7f3d0" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="sidebar-profile-meta">
+            <div class="sidebar-profile-name" id="sidebarTitle">WhatsApp</div>
+            <div class="sidebar-profile-sub" id="sidebarSubtitle">Simulasi Pelanggan</div>
+          </div>
+        </div>
+        <div class="sidebar-header-icons">
+          <button class="icon-btn" id="btnSimulateIncoming" title="Simulasikan Pesan Pelanggan Baru (Mode Admin)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button class="icon-btn" id="btnSidebarBizTools" title="Buka Alat Bisnis">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="sidebar-search">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="chatSearchInput" placeholder="Cari chat atau pesan..." autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- Label Filter Pills (visible especially in Admin mode) -->
+      <div class="label-filter-bar" id="labelFilterBar">
+        <button class="filter-pill active" data-label="all">Semua</button>
+        <button class="filter-pill" data-label="new">Pesanan Baru</button>
+        <button class="filter-pill" data-label="pending">Menunggu Bayar</button>
+        <button class="filter-pill" data-label="paid">Sudah Dibayar</button>
+        <button class="filter-pill" data-label="vip">Pelanggan Tetap</button>
+      </div>
+
+      <!-- Chat List -->
+      <div class="chat-list" id="chatList" role="list">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Sidebar Footer Status -->
+      <div class="sidebar-footer" id="sidebarFooter">
+        <div class="status-dot online" id="botStatusDot"></div>
+        <span id="botStatusText">Auto-Reply Aktif • Jam Buka 08.00–22.00</span>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <section class="wa-chat" id="waChat">
+      <!-- Chat Header -->
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <button class="icon-btn mobile-back-btn" id="btnMobileBack" title="Kembali ke daftar chat">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="chat-contact-trigger" id="chatContactTrigger" role="button" tabindex="0">
+            <div class="avatar" id="activeChatAvatar"></div>
+            <div class="chat-contact-info">
+              <div class="chat-contact-name">
+                <span id="activeChatName">Kopi Teduh Cafe</span>
+                <span class="verified-badge" id="activeVerifiedBadge" title="Akun Bisnis Resmi">
+                  <svg viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="10" r="9" fill="#00a884"/><path d="M6 10.3l2.6 2.6L14.2 7.3" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+              <div class="chat-contact-status" id="activeChatStatus">Akun Bisnis • Online</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-header-actions">
+          <button class="icon-btn catalog-header-btn" id="btnHeaderCatalog" title="Lihat Katalog Kopi Teduh">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l2-5h14l2 5"/><path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9"/><path d="M9 21V13h6v8"/></svg>
+          </button>
+          <button class="icon-btn" id="btnHeaderLabel" title="Atur Label Pelanggan (Mode Admin)" style="display:none;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </button>
+          <button class="icon-btn" id="btnHeaderInfo" title="Info Profil Bisnis">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Context Banner (shows active mode hint & label) -->
+      <div class="chat-context-strip" id="chatContextStrip">
+        <span id="contextHintText">Anda sedang chat sebagai <strong>Pelanggan</strong>. Coba ketik <code>menu</code>, <code>promo</code>, atau buka Katalog di kanan atas.</span>
+        <div class="active-label-wrap" id="activeLabelWrap"></div>
+      </div>
+
+      <!-- Messages Viewport -->
+      <div class="messages-container" id="messagesContainer" aria-live="polite">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Quick Suggestions Bar (Customer Chips OR Admin Slash Quick Replies) -->
+      <div class="quick-bar" id="quickBar">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Quick Reply Popup (when Admin types '/') -->
+      <div class="slash-popup hidden" id="slashPopup">
+        <div class="slash-popup-header">Balasan Cepat (Quick Replies)</div>
+        <div id="slashPopupList"></div>
+      </div>
+
+      <!-- Message Composer -->
+      <form class="chat-composer" id="chatComposer">
+        <button type="button" class="icon-btn" id="btnComposerCatalog" title="Kirim / Buka Katalog">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </button>
+        <input
+          type="text"
+          id="messageInput"
+          class="composer-input"
+          placeholder="Ketik pesan... (misal: Assalamualaikum, menu, promo, lokasi)"
+          autocomplete="off"
+        />
+        <button type="submit" class="send-btn" id="btnSend" aria-label="Kirim Pesan">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Right Drawer (Profile / Catalog / Cart / Business Tools) -->
+    <aside class="wa-drawer hidden" id="waDrawer">
+      <div class="drawer-header">
+        <button class="icon-btn" id="btnCloseDrawer" title="Tutup Panel">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <h2 class="drawer-title" id="drawerTitle">Katalog Produk</h2>
+        <button class="drawer-cart-btn hidden" id="btnDrawerViewCart">
+          Keranjang (<span id="drawerCartCount">0</span>)
+        </button>
+      </div>
+      <div class="drawer-body" id="drawerBody">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </aside>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
